@@ -1,0 +1,5 @@
+{
+  "sourceHash": "bc575718b3f7",
+  "name": "AI Reply Drafts",
+  "description": "From a note's “…” menu, has the AI connected to NoteDeck write reply candidates in different tones (polite / casual / one-liner by default) in a single request, shows them one by one, and saves the one you pick as a reply draft. Nothing is posted (drafts.write is used only for this, and is available when your server runs Misskey 2025.6 or later). The conversation so far (up to 5 parent notes) is passed along so the candidates fit the context, and you can configure the list of tones and a memo about your own voice. Each run sends the text of the note and its parents to the AI provider you connected and incurs API charges under your plan. CW notes ask for confirmation first; direct notes are not supported. Successor to the reply action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+}

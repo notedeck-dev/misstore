@@ -1,0 +1,23 @@
+{
+  "id": "ai-thread-summary",
+  "name": "AI スレッド要約",
+  "version": "1.0.0",
+  "author": "NoteDeck",
+  "authorUrl": "https://github.com/notedeck-dev",
+  "description": "ノートの「…」メニューから、そのノートの返信元 (最大 30 件) と直接の返信 (最大 30 件) を発言者つきの時系列にまとめ、NoteDeck に接続した AI で要約。返信元も返信も無く本文も短いノートは、料金をかけずに断る。実行のたびに対象のノート本文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。選んだノートが CW 付きなら送信前に確認し、スレッド内の他のノートは CW の文言だけを送り、ダイレクト投稿は送らない。ai-actions の要約の後継。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+  "license": "MIT",
+  "category": "utility",
+  "capabilities": [
+    "notedeck-api"
+  ],
+  "tags": [
+    "ai",
+    "note-menu",
+    "summarize",
+    "thread"
+  ],
+  "permissions": [
+    "ai.invoke"
+  ],
+  "minNoteDeckVersion": "1.52.0"
+}
