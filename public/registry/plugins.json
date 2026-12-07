@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-04T11:57:10.395Z",
+  "updatedAt": "2026-12-07T11:36:50.013Z",
   "plugins": [
     {
       "id": "ai-actions",
@@ -131,7 +131,7 @@
       "apiUrl": "https://store.notedeck.io/registry/plugins/mfm-search-engine/api.json",
       "sha512": "595eb52a1034bbcdf014258f6cb09033b31dfed342d86ab8f9ef6f39f86839c009a419ede60e6056c4b6124ed899002a212d16eee7974943d4e5599691c60b15",
       "createdAt": "2026-11-04T09:14:01+09:00",
-      "updatedAt": "2026-11-04T09:14:01+09:00",
+      "updatedAt": "2026-11-04T20:58:07+09:00",
       "authorUrl": "https://github.com/hitalin",
       "license": "MIT",
       "locales": {
@@ -1337,6 +1337,58 @@
         "permissions": [],
         "ndCalls": [],
         "mkApi": [
+          "users/show"
+        ],
+        "hooks": [
+          "user_action"
+        ],
+        "external": false,
+        "unresolved": [],
+        "misskeyScopes": [
+          "read:account"
+        ]
+      }
+    },
+    {
+      "id": "profile-stats",
+      "name": "プロフィール統計",
+      "version": "1.0.0",
+      "author": "hitalin",
+      "description": "ユーザーメニューから直近ノート最大 100 件を集計し、投稿の内訳 (投稿・リプライ・リノート・引用)・活動時間帯・文章量・よく使うハッシュタグとカスタム絵文字を表示。AI を使わない統計のみで、集計はクライアント内で完結し外部送信や保存は行わない。AI に人物像を要約させたい場合はスキル profile-radar を参照",
+      "category": "utility",
+      "capabilities": [
+        "misskey-api"
+      ],
+      "tags": [
+        "profile",
+        "stats",
+        "user-menu",
+        "analysis"
+      ],
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/profile-stats/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/profile-stats/api.json",
+      "sha512": "d604dab01d250e6dc3fb715ccc1f6eab3f8ce03e49fc60abec6055d8300c639313bde1f13c89f43988f6dde5e0bf16f5ae29d28ebba1c4f912b48dfa31f860a9",
+      "createdAt": "2026-12-07T11:36:50.556Z",
+      "updatedAt": "2026-12-07T11:36:50.556Z",
+      "authorUrl": "https://github.com/hitalin",
+      "license": "MIT",
+      "locales": {
+        "en": {
+          "name": "Profile Stats",
+          "description": "From the user menu, tallies up to 100 of a user's recent notes and shows the breakdown (posts, replies, renotes, quotes), active hours, text length, and most-used hashtags and custom emojis. Statistics only, no AI; everything is computed inside the client, with nothing sent externally or stored. For an AI-written summary of a person, see the profile-radar skill."
+        }
+      },
+      "iconUrl": "https://store.notedeck.io/registry/plugins/profile-stats/icon.svg",
+      "contract": {
+        "runsOn": [
+          "notedeck",
+          "misskey-web"
+        ],
+        "profile": "readonly",
+        "permissions": [],
+        "ndCalls": [],
+        "mkApi": [
+          "users/notes",
           "users/show"
         ],
         "hooks": [

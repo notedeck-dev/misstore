@@ -1,0 +1,5 @@
+{
+  "sourceHash": "504793c02864",
+  "name": "Profile Stats",
+  "description": "From the user menu, tallies up to 100 of a user's recent notes and shows the breakdown (posts, replies, renotes, quotes), active hours, text length, and most-used hashtags and custom emojis. Statistics only, no AI; everything is computed inside the client, with nothing sent externally or stored. For an AI-written summary of a person, see the profile-radar skill."
+}
