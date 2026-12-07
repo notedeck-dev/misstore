@@ -34,6 +34,7 @@ const ICON_MAP = {
   'plugins/ai-thread-summary': { pack: 'lucide', name: 'messages-square' },
   'plugins/ai-reply-draft': { pack: 'lucide', name: 'message-square-reply' },
   'plugins/ai-refine': { pack: 'lucide', name: 'spell-check' },
+  'plugins/ai-profile': { pack: 'lucide', name: 'user-search' },
   'plugins/keyword-alert': { pack: 'lucide', name: 'bell-ring' },
   'plugins/quick-clip': { pack: 'lucide', name: 'paperclip' },
   'plugins/vip-notify': { pack: 'lucide', name: 'bell-plus' },

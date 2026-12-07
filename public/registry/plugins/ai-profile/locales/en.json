@@ -1,0 +1,5 @@
+{
+  "sourceHash": "097b2018833d",
+  "name": "AI Profile Analysis",
+  "description": "From the user menu, reads 200 of the user's public notes by default (30–300, configurable), adds reply-rate and posting-hour statistics, and has the AI connected to NoteDeck summarize their topics, tone, activity patterns and how they interact. It shows the note count and size and asks before sending. Each run sends the target user's note text (up to 300 characters per note, about 24,000 in total) and profile text to the AI provider you connected and incurs API charges under your plan. For CW notes only the CW label is sent; followers-only and direct notes are never sent. A rule against inferring attributes the person has not stated is always appended, even if you replace the instruction. For statistics without AI, see profile-stats. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+}

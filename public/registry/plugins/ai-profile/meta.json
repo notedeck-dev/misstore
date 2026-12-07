@@ -1,0 +1,23 @@
+{
+  "id": "ai-profile",
+  "name": "AI プロフィール分析",
+  "version": "1.0.0",
+  "author": "NoteDeck",
+  "authorUrl": "https://github.com/notedeck-dev",
+  "description": "ユーザーメニューから、そのユーザーの公開ノートを既定 200 件 (設定で 30〜300 件) 読み、返信率と投稿時間帯の統計を添えて NoteDeck に接続した AI に渡し、話題・文体・活動傾向・交流のしかたをまとめる。送信前に件数と字数を見せて確認する。実行のたびに対象ユーザーのノート本文 (1 件 300 字まで、合計約 24000 字まで) とプロフィール文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。CW 付きノートは CW の文言だけを送り、フォロワー限定・ダイレクトは送らない。本人が明示していない属性を推測しない規則は指示文を差し替えても必ず付く。AI を使わない集計だけなら profile-stats を参照。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+  "license": "MIT",
+  "category": "utility",
+  "capabilities": [
+    "notedeck-api"
+  ],
+  "tags": [
+    "ai",
+    "user-menu",
+    "profile",
+    "analysis"
+  ],
+  "permissions": [
+    "ai.invoke"
+  ],
+  "minNoteDeckVersion": "1.52.0"
+}
