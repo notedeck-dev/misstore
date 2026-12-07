@@ -27,13 +27,26 @@
 	if (Obj:has(counts, key)) { Obj:set(counts, key, Obj:get(counts, key) + 1) } else { Obj:set(counts, key, 1) }
 }
 
+// 上位 5 件。種類が数千あると sort の比較だけで maxStep を超えるので、上位だけを
+// 持ち回る 1 パスにする (同数は先に出た順)
 @top(counts, prefix, suffix) {
-	let kvs = Obj:kvs(counts)
-	kvs.sort(@(a, b) { b[1] - a[1] })
+	var best = []
+	each (let kv, Obj:kvs(counts)) {
+		if (best.len == 5 && kv[1] <= best[4][1]) continue
+		var i = best.len
+		loop {
+			if (i == 0 || best[i - 1][1] >= kv[1]) break
+			i -= 1
+		}
+		best.insert(i, kv)
+		if (best.len > 5) best.pop()
+	}
 	var parts = []
-	each (let kv, kvs.slice(0, 5)) { parts.push(`{prefix}{kv[0]}{suffix} ×{kv[1]}`) }
+	each (let kv, best) { parts.push(`{prefix}{kv[0]}{suffix} ×{kv[1]}`) }
 	parts.join(" / ")
 }
+
+let TAB = Str:from_codepoint(9)
 
 // `:name:` を数える。コロンで割った奇数番目のうち「ASCII のみ・空白や / を含まない・
 // 数値でない」ものを絵文字名とみなす (時刻 12:30:45 や URL の https: を弾くため)。
@@ -46,7 +59,7 @@
 	loop {
 		if (i >= end) break
 		let p = parts[i]
-		if (p != "" && p.len <= 64 && p.to_utf8_byte_arr().len == p.len && p.index_of(" ") == -1 && p.index_of("/") == -1 && p.index_of(Str:lf) == -1 && p.to_num() == null) {
+		if (p != "" && p.len <= 64 && p.to_utf8_byte_arr().len == p.len && p.index_of(" ") == -1 && p.index_of("/") == -1 && p.index_of(Str:lf) == -1 && p.index_of(TAB) == -1 && p.to_num() == null) {
 			bump(counts, p)
 			// 次の要素は閉じコロンの後ろの地の文なので飛ばす
 			i += 2
@@ -109,9 +122,10 @@ Plugin:register_user_action("プロフィール統計", @(target) {
 		let hasFiles = Obj:has(n, "fileIds") && n.fileIds != null && n.fileIds.len > 0
 		let hasCw = Obj:has(n, "cw") && n.cw != null
 		let isRenote = Obj:has(n, "renoteId") && n.renoteId != null
+		let hasPoll = Obj:has(n, "poll") && n.poll != null
 
-		// 本文もファイルも無い renote は他人の投稿なので、以降の傾向には含めない
-		if (isRenote && text == "" && !hasFiles && !hasCw) {
+		// 本文もファイルもアンケートも無い renote は他人の投稿なので、以降の傾向には含めない
+		if (isRenote && text == "" && !hasFiles && !hasCw && !hasPoll) {
 			renotes += 1
 			continue
 		}
@@ -126,7 +140,8 @@ Plugin:register_user_action("プロフィール統計", @(target) {
 			each (let c, Obj:vals(n.reactions)) { reactions += c }
 		}
 		if (Obj:has(n, "tags") && n.tags != null) {
-			each (let t, n.tags) { bump(tags, t) }
+			// タグを大量に付けた投稿で maxStep を超えないよう、1 ノートあたり先頭 10 個まで
+			each (let t, n.tags.slice(0, 10)) { bump(tags, t) }
 		}
 		if (text != "") {
 			textNotes += 1

@@ -56,8 +56,9 @@ let AI_HEADER = "※ 以下は AI が生成した出力です"
 }
 
 let LIMIT = 6000
+let LIMIT_SELECTED = 2000
 let MIN_SINGLE = 300
-let TRUNC_NOTE = `{LF}{LF}※ スレッドが長いため後半を省略しました。結果が不完全な可能性があります`
+let TRUNC_NOTE = `{LF}{LF}※ スレッドが長いため一部のノートを省略しました。結果が不完全な可能性があります`
 
 // スレッド内の他人のノートは利用者が開いて読んだとは限らないので、CW 付きは文言だけ、
 // ダイレクトは渡さない
@@ -77,43 +78,58 @@ Plugin:register_note_action("AI でスレッド要約", @(note) {
 	// 「…」メニューに到達できることは CW を展開したことを意味しない
 	if (note.cw != null && !Mk:confirm(title, "CW 付きノートです。本文を AI に送信しますか?")) return null
 
-	// どちらも新しい順で返るので時系列に直す。返信はタイムライン上の repliesCount が
-	// 古いままのことがあるので、件数を見ずに毎回取りに行く
+	// どちらも新しい順で返る。返信はタイムライン上の repliesCount が古いままのことが
+	// あるので、件数を見ずに毎回取りに行く
 	var before = []
 	if (note.replyId != null) {
 		before = Mk:api("notes/conversation", { noteId: note.id, limit: 30 })
-		before.reverse()
 	}
 	let after = Mk:api("notes/replies", { noteId: note.id, limit: 30 })
 	after.reverse()
 
-	var body = if (note.text == null) "" else note.text
+	// 字数の予算は選択ノートを最優先で確保し、残りを返信元 (近い順) と返信 (古い順) で
+	// 半分ずつ使う。全体を連結してから頭だけ残すと、長いスレッドで肝心の選択ノートが落ちる
+	var truncated = false
+	let full = if (note.text == null) "" else note.text
+	var body = full
+	if (body.len > LIMIT_SELECTED) {
+		body = `{body.slice(0, LIMIT_SELECTED)} (途中まで)`
+		truncated = true
+	}
+	var selected = `@{note.user.username} (選択されたノート): {body}`
+	if (note.cw != null) { selected = `@{note.user.username} (選択されたノート): [CW: {note.cw}] {body}` }
+	let budget = LIMIT - selected.len
+	var used = 0
+
 	var lines = []
 	each (let n, before) {
 		let l = lineOf(n)
-		if (l != null) lines.push(l)
+		if (l == null) continue
+		if (used + l.len > budget / 2) {
+			truncated = true
+			break
+		}
+		lines.unshift(l)
+		used += l.len
 	}
-	if (note.cw != null) {
-		lines.push(`@{note.user.username} (選択されたノート): [CW: {note.cw}] {body}`)
-	} else {
-		lines.push(`@{note.user.username} (選択されたノート): {body}`)
-	}
+	lines.push(selected)
 	each (let n, after) {
 		let l = lineOf(n)
-		if (l != null) lines.push(l)
+		if (l == null) continue
+		if (used + l.len > budget) {
+			truncated = true
+			break
+		}
+		lines.push(l)
+		used += l.len
 	}
 
-	if (lines.len == 1 && body.len < MIN_SINGLE) {
+	if (lines.len == 1 && full.len < MIN_SINGLE) {
 		Mk:dialog(title, "返信元も返信も無く、本文も短いため要約しませんでした", "info")
 		return null
 	}
 
-	var joined = sanitize(lines.join(LF))
-	var truncated = false
-	if (joined.len > LIMIT) {
-		joined = `{joined.slice(0, LIMIT)}{LF}(入力は途中まで)`
-		truncated = true
-	}
+	let joined = sanitize(lines.join(LF))
 	let resp = ask(Plugin:config.prompt, joined, 1024)
 	var text = `{AI_HEADER} (対象 {lines.len} 件のノート){LF}{LF}{resp}`
 	if (truncated) { text = `{text}{TRUNC_NOTE}` }

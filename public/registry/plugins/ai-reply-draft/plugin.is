@@ -140,11 +140,16 @@ Plugin:register_note_action("AI で返信案", @(note) {
 		var question = "この案を返信の下書きに保存しますか?"
 		if (i < cands.len - 1) { question = `{question} (いいえで次の案)` }
 		if (Mk:confirm(label, `{AI_HEADER}{LF}{LF}{cands[i]}{LF}{LF}{question}`)) {
-			Nd:call("drafts.create", {
+			let saved = Nd:call("drafts.create", {
 				text: cands[i]
 				replyId: note.id
 				visibility: note.visibility
 			})
+			// 権限確認を利用者が取り消すと throw ではなくエラー値が返る
+			if (Core:type(saved) == "error") {
+				Mk:toast("下書きには保存しませんでした")
+				return null
+			}
 			Mk:toast("返信の下書きに保存しました")
 			return null
 		}

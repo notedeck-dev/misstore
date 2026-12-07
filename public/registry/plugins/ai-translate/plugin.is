@@ -63,6 +63,7 @@ let AI_HEADER = "※ 以下は AI が生成した出力です"
 let LIMIT_BODY = 2000
 let LIMIT_QUOTE = 1000
 let TRUNC_NOTE = `{LF}{LF}※ 入力が長いため一部を省略しました。訳が途中までの可能性があります`
+let JAPANESE = ["日本語", "にほんご", "japanese", "ja", "jp"]
 
 // ひらがな・カタカナ (U+3041..U+30FF) が先頭 200 字にあれば日本語とみなす
 @hasKana(text) {
@@ -97,7 +98,7 @@ Plugin:register_note_action("AI で翻訳", @(note) {
 	var body = if (target.text == null) "" else target.text
 	var lang = Plugin:config.targetLang.trim()
 	if (lang == "") { lang = "日本語" }
-	if (lang == "日本語" && hasKana(body) && !Mk:confirm(title, "日本語で書かれたノートのようです。それでも翻訳しますか?")) return null
+	if (JAPANESE.incl(lang.lower()) && hasKana(body) && !Mk:confirm(title, "日本語で書かれたノートのようです。それでも翻訳しますか?")) return null
 
 	if (target.cw != null) { body = `[CW: {target.cw}]{LF}{body}` }
 	body = sanitize(body)
