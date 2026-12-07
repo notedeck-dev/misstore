@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T12:14:37.803Z",
+  "updatedAt": "2026-12-07T12:23:22.752Z",
   "plugins": [
     {
       "id": "ai-thread-summary",
@@ -22,7 +22,7 @@
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-thread-summary/api.json",
       "sha512": "2a6fd3be1b743782c5859212f4308a4efbf3b178ebf17707df7bc0a46aa3f1fc7ceb26d17d6b0a0737be1218bee4da3fcc6b34efd92d5457b2713d64472e4ba7",
       "createdAt": "2026-12-07T20:54:36+09:00",
-      "updatedAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T21:14:56+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
@@ -52,6 +52,64 @@
         ],
         "hooks": [
           "note_action"
+        ],
+        "external": false,
+        "unresolved": [],
+        "misskeyScopes": [
+          "ai.invoke"
+        ]
+      }
+    },
+    {
+      "id": "ai-profile",
+      "name": "AI プロフィール分析",
+      "version": "1.0.0",
+      "author": "NoteDeck",
+      "description": "ユーザーメニューから、そのユーザーの公開ノートを既定 200 件 (設定で 30〜300 件) 読み、返信率と投稿時間帯の統計を添えて NoteDeck に接続した AI に渡し、話題・文体・活動傾向・交流のしかたをまとめる。送信前に件数と字数を見せて確認する。実行のたびに対象ユーザーのノート本文 (1 件 300 字まで、合計約 24000 字まで) とプロフィール文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。CW 付きノートは CW の文言だけを送り、フォロワー限定・ダイレクトは送らない。本人が明示していない属性を推測しない規則は指示文を差し替えても必ず付く。AI を使わない集計だけなら profile-stats を参照。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+      "category": "utility",
+      "capabilities": [
+        "notedeck-api"
+      ],
+      "tags": [
+        "ai",
+        "user-menu",
+        "profile",
+        "analysis"
+      ],
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-profile/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/ai-profile/api.json",
+      "sha512": "aa498fd93514029915da25d1260a3a8a2cb6044bdfd6fa3f688a0b0378ef7bd6182a72d86f98263c9d2a5fc24cfd8088f339ce000b5db5074422dc91da983704",
+      "createdAt": "2026-12-07T12:23:22.753Z",
+      "updatedAt": "2026-12-07T12:23:22.753Z",
+      "authorUrl": "https://github.com/notedeck-dev",
+      "license": "MIT",
+      "locales": {
+        "en": {
+          "name": "AI Profile Analysis",
+          "description": "From the user menu, reads 200 of the user's public notes by default (30–300, configurable), adds reply-rate and posting-hour statistics, and has the AI connected to NoteDeck summarize their topics, tone, activity patterns and how they interact. It shows the note count and size and asks before sending. Each run sends the target user's note text (up to 300 characters per note, about 24,000 in total) and profile text to the AI provider you connected and incurs API charges under your plan. For CW notes only the CW label is sent; followers-only and direct notes are never sent. A rule against inferring attributes the person has not stated is always appended, even if you replace the instruction. For statistics without AI, see profile-stats. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+        }
+      },
+      "permissions": [
+        "ai.invoke"
+      ],
+      "iconUrl": "https://store.notedeck.io/registry/plugins/ai-profile/icon.svg",
+      "contract": {
+        "runsOn": [
+          "notedeck"
+        ],
+        "profile": "safe",
+        "permissions": [
+          "ai.invoke"
+        ],
+        "ndCalls": [
+          "ai.chat"
+        ],
+        "mkApi": [
+          "users/notes",
+          "users/show"
+        ],
+        "hooks": [
+          "user_action"
         ],
         "external": false,
         "unresolved": [],
@@ -134,7 +192,7 @@
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-translate/api.json",
       "sha512": "02863f1c47d96c4b0418e2bc6a280daf5ab37f52d2048f9d8e7e4b3049f62ad557b5524c1faedde62c8147741b4da7391a6e998abc4888d9e156fb9d3342ff61",
       "createdAt": "2026-12-07T20:54:36+09:00",
-      "updatedAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T21:14:56+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
@@ -189,7 +247,7 @@
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-reply-draft/api.json",
       "sha512": "b3b94e07ae4e122764ceeeb4bbbe780e06b4e8f83717f256b14ed8c94728909b06c390ec21c7a166786df69d2acf87e41d2e35e13e1ec8b95afe5df05f6eb2bf",
       "createdAt": "2026-12-07T20:54:36+09:00",
-      "updatedAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T21:14:56+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
@@ -1535,7 +1593,7 @@
       "apiUrl": "https://store.notedeck.io/registry/plugins/profile-stats/api.json",
       "sha512": "deedfd5e4943cd144c7d37b9ca37c05df8e82a30873304ab24fde3022c1052d1ae52ad277fbb294a13dbed131155a6be6e593c66fb2001c973d0da4000b3bb72",
       "createdAt": "2026-12-07T20:37:39+09:00",
-      "updatedAt": "2026-12-07T20:37:39+09:00",
+      "updatedAt": "2026-12-07T21:14:56+09:00",
       "authorUrl": "https://github.com/hitalin",
       "license": "MIT",
       "locales": {
