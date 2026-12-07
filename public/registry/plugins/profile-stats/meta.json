@@ -1,0 +1,14 @@
+{
+  "id": "profile-stats",
+  "name": "プロフィール統計",
+  "version": "1.0.0",
+  "author": "hitalin",
+  "authorUrl": "https://github.com/hitalin",
+  "description": "ユーザーメニューから直近ノート最大 100 件を集計し、投稿の内訳 (投稿・リプライ・リノート・引用)・活動時間帯・文章量・よく使うハッシュタグとカスタム絵文字を表示。AI を使わない統計のみで、集計はクライアント内で完結し外部送信や保存は行わない。AI に人物像を要約させたい場合はスキル profile-radar を参照",
+  "license": "MIT",
+  "category": "utility",
+  "capabilities": ["misskey-api"],
+  "tags": ["profile", "stats", "user-menu", "analysis"],
+  "permissions": [],
+  "minNoteDeckVersion": "1.8.0"
+}

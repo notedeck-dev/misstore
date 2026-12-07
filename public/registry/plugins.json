@@ -1,13 +1,13 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-10T18:38:15.475Z",
+  "updatedAt": "2026-12-07T12:14:37.803Z",
   "plugins": [
     {
-      "id": "ai-actions",
-      "name": "ai-actions",
-      "version": "2.0.1",
+      "id": "ai-thread-summary",
+      "name": "AI スレッド要約",
+      "version": "1.0.0",
       "author": "NoteDeck",
-      "description": "v2: クリップボードを使わなくなりました。ノートの「…」メニュー・ユーザーメニュー・投稿フォームから、NoteDeck に接続した AI で翻訳・要約・返信案・ユーザー紹介・推敲ができます。実行のたびに対象テキスト (ノート本文と CW、ユーザー紹介では対象ユーザーの公開ノート最大 15 件、推敲では下書き本文) があなたが接続した AI プロバイダへ送信され、契約に応じた API 料金が発生します。返信案は投稿されず、確認のうえ返信下書きとして保存されます (drafts.write はこの用途のみ。サーバーが Misskey 2025.6 以降の場合に利用可)。利用には NoteDeck の AI 接続設定が必要です。既定の権限設定のまま動作します。",
+      "description": "ノートの「…」メニューから、そのノートの返信元 (最大 30 件) と直接の返信 (最大 30 件) を発言者つきの時系列にまとめ、NoteDeck に接続した AI で要約。返信元も返信も無く本文も短いノートは、料金をかけずに断る。実行のたびに対象のノート本文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。選んだノートが CW 付きなら送信前に確認し、スレッド内の他のノートは CW の文言だけを送り、ダイレクト投稿は送らない。ai-actions の要約の後継。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
       "category": "utility",
       "capabilities": [
         "notedeck-api"
@@ -15,26 +15,194 @@
       "tags": [
         "ai",
         "note-menu",
-        "translate",
-        "summarize"
+        "summarize",
+        "thread"
       ],
-      "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-actions/plugin.is",
-      "apiUrl": "https://store.notedeck.io/registry/plugins/ai-actions/api.json",
-      "sha512": "5c9a60976f798c3adbee963451daab12bbdfff538c877206b525c8590d6694129d6eb43991730b71d9f4221e2545822d2d6dcb5983d514af0bde3159bc96082f",
-      "createdAt": "2026-08-13T03:19:12+09:00",
-      "updatedAt": "2026-09-25T18:11:41+09:00",
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-thread-summary/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/ai-thread-summary/api.json",
+      "sha512": "2a6fd3be1b743782c5859212f4308a4efbf3b178ebf17707df7bc0a46aa3f1fc7ceb26d17d6b0a0737be1218bee4da3fcc6b34efd92d5457b2713d64472e4ba7",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
         "en": {
-          "description": "v2: No longer uses the clipboard. From a note's “…” menu, the user menu, and the post form, use the AI connected to NoteDeck to translate, summarize, suggest replies, introduce users, and polish drafts. Each run sends the target text (the note body and CW; for user introductions, up to 15 of the target user's public notes; for polishing, your draft text) to the AI provider you connected, and incurs API charges under your plan. Suggested replies are never posted: after you confirm, they are saved as reply drafts (drafts.write is used only for this, and is available when your server runs Misskey 2025.6 or later). Requires NoteDeck's AI connection settings (AI 接続設定). Works with the default permission settings."
+          "name": "AI Thread Summary",
+          "description": "From a note's “…” menu, gathers the notes it replies to (up to 30) and its direct replies (up to 30) into a chronological, speaker-labelled thread and summarizes it with the AI connected to NoteDeck. A short note with no thread is declined without any charge. Each run sends the text of those notes to the AI provider you connected and incurs API charges under your plan. If the selected note has a CW it asks before sending; for other notes in the thread only the CW label is sent, and direct notes are never sent. Successor to the summarize action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+        }
+      },
+      "permissions": [
+        "ai.invoke"
+      ],
+      "iconUrl": "https://store.notedeck.io/registry/plugins/ai-thread-summary/icon.svg",
+      "contract": {
+        "runsOn": [
+          "notedeck"
+        ],
+        "profile": "safe",
+        "permissions": [
+          "ai.invoke"
+        ],
+        "ndCalls": [
+          "ai.chat"
+        ],
+        "mkApi": [
+          "notes/conversation",
+          "notes/replies"
+        ],
+        "hooks": [
+          "note_action"
+        ],
+        "external": false,
+        "unresolved": [],
+        "misskeyScopes": [
+          "ai.invoke"
+        ]
+      }
+    },
+    {
+      "id": "ai-refine",
+      "name": "AI 推敲",
+      "version": "1.0.0",
+      "author": "NoteDeck",
+      "description": "投稿フォームに「AI 校正 (誤字のみ)」「AI 推敲 (丁寧に)」「AI 推敲 (短く)」のボタンを追加し、NoteDeck に接続した AI で下書きを直す。設定に指示文を書くとカスタムのボタンも増やせる。結果は確認ダイアログで見てから下書きを置き換え、直す箇所が無ければ何もしない。メンション・URL・ハッシュタグ・絵文字・MFM は残すよう指示する。実行のたびに下書き本文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。2000 字を超える下書きは非対応。ai-actions の推敲の後継。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+      "category": "posting",
+      "capabilities": [
+        "notedeck-api"
+      ],
+      "tags": [
+        "ai",
+        "post-form",
+        "proofread",
+        "rewrite"
+      ],
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-refine/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/ai-refine/api.json",
+      "sha512": "91939ab8f2d65264b9328fb6efbc1650f8ecf2d072ea24ffae271c053e3f750ac34ae2daf17060f04e8460fbf29e42555e480e639ce80966c49c08ffa27b9116",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
+      "authorUrl": "https://github.com/notedeck-dev",
+      "license": "MIT",
+      "locales": {
+        "en": {
+          "name": "AI Refine",
+          "description": "Adds “AI 校正 (誤字のみ)” (typos only), “AI 推敲 (丁寧に)” (more polite) and “AI 推敲 (短く)” (shorter) buttons to the post form, which fix your draft with the AI connected to NoteDeck. Writing an instruction in the settings adds a custom button. The result is shown in a confirmation dialog before it replaces the draft, and nothing happens when there is nothing to fix. The AI is told to keep mentions, URLs, hashtags, emojis and MFM intact. Each run sends your draft text to the AI provider you connected and incurs API charges under your plan. Drafts over 2000 characters are not supported. Successor to the refine action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+        }
+      },
+      "permissions": [
+        "ai.invoke"
+      ],
+      "iconUrl": "https://store.notedeck.io/registry/plugins/ai-refine/icon.svg",
+      "contract": {
+        "runsOn": [
+          "notedeck"
+        ],
+        "profile": "safe",
+        "permissions": [
+          "ai.invoke"
+        ],
+        "ndCalls": [
+          "ai.chat"
+        ],
+        "mkApi": [],
+        "hooks": [
+          "post_form_action"
+        ],
+        "external": false,
+        "unresolved": [],
+        "misskeyScopes": [
+          "ai.invoke"
+        ]
+      }
+    },
+    {
+      "id": "ai-translate",
+      "name": "AI 翻訳",
+      "version": "1.0.0",
+      "author": "NoteDeck",
+      "description": "ノートの「…」メニューから、NoteDeck に接続した AI でノートを翻訳。本文の無いリノートはリノート元を、引用は引用元も一緒に訳す (CW 付きの引用元は送らず、訳さない)。翻訳先言語と訳文の文体を設定でき、翻訳先が日本語なのに本文が日本語のときは送信前に確認する。実行のたびにノート本文と CW (引用元を含む) が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。CW 付きノートは送信前に確認する。ai-actions の翻訳の後継。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+      "category": "utility",
+      "capabilities": [
+        "notedeck-api"
+      ],
+      "tags": [
+        "ai",
+        "note-menu",
+        "translate"
+      ],
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-translate/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/ai-translate/api.json",
+      "sha512": "02863f1c47d96c4b0418e2bc6a280daf5ab37f52d2048f9d8e7e4b3049f62ad557b5524c1faedde62c8147741b4da7391a6e998abc4888d9e156fb9d3342ff61",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
+      "authorUrl": "https://github.com/notedeck-dev",
+      "license": "MIT",
+      "locales": {
+        "en": {
+          "name": "AI Translate",
+          "description": "Translate a note from its “…” menu with the AI connected to NoteDeck. A renote without text translates the original, and a quote translates the quoted note too (a quoted note with a CW is not sent and not translated). You can set the target language and the tone of the translation; when the target is Japanese and the note already looks Japanese, it asks before sending. Each run sends the note body and CW (including the quoted note) to the AI provider you connected and incurs API charges under your plan. CW notes ask for confirmation first. Successor to the translate action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+        }
+      },
+      "permissions": [
+        "ai.invoke"
+      ],
+      "iconUrl": "https://store.notedeck.io/registry/plugins/ai-translate/icon.svg",
+      "contract": {
+        "runsOn": [
+          "notedeck"
+        ],
+        "profile": "safe",
+        "permissions": [
+          "ai.invoke"
+        ],
+        "ndCalls": [
+          "ai.chat"
+        ],
+        "mkApi": [],
+        "hooks": [
+          "note_action"
+        ],
+        "external": false,
+        "unresolved": [],
+        "misskeyScopes": [
+          "ai.invoke"
+        ]
+      }
+    },
+    {
+      "id": "ai-reply-draft",
+      "name": "AI 返信案",
+      "version": "1.0.0",
+      "author": "NoteDeck",
+      "description": "ノートの「…」メニューから、NoteDeck に接続した AI に口調違いの返信案 (既定は 丁寧に / くだけた口調で / 一言で) を 1 回の問い合わせで書かせ、順に見て選んだ案を返信の下書きに保存する。投稿はしない (drafts.write はこの用途のみ。サーバーが Misskey 2025.6 以降の場合に利用可)。会話の流れ (返信元を最大 5 件) も渡すので文脈に沿った案になり、口調の一覧と自分の口調のメモを設定できる。実行のたびに返信先と会話の流れのノート本文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。CW 付きノートは送信前に確認し、ダイレクト投稿は非対応。ai-actions の返信案の後継。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+      "category": "posting",
+      "capabilities": [
+        "notedeck-api"
+      ],
+      "tags": [
+        "ai",
+        "note-menu",
+        "reply",
+        "draft"
+      ],
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-reply-draft/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/ai-reply-draft/api.json",
+      "sha512": "b3b94e07ae4e122764ceeeb4bbbe780e06b4e8f83717f256b14ed8c94728909b06c390ec21c7a166786df69d2acf87e41d2e35e13e1ec8b95afe5df05f6eb2bf",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
+      "authorUrl": "https://github.com/notedeck-dev",
+      "license": "MIT",
+      "locales": {
+        "en": {
+          "name": "AI Reply Drafts",
+          "description": "From a note's “…” menu, has the AI connected to NoteDeck write reply candidates in different tones (polite / casual / one-liner by default) in a single request, shows them one by one, and saves the one you pick as a reply draft. Nothing is posted (drafts.write is used only for this, and is available when your server runs Misskey 2025.6 or later). The conversation so far (up to 5 parent notes) is passed along so the candidates fit the context, and you can configure the list of tones and a memo about your own voice. Each run sends the text of the note and its parents to the AI provider you connected and incurs API charges under your plan. CW notes ask for confirmation first; direct notes are not supported. Successor to the reply action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
         }
       },
       "permissions": [
         "ai.invoke",
         "drafts.write"
       ],
-      "iconUrl": "https://store.notedeck.io/registry/plugins/ai-actions/icon.svg",
+      "iconUrl": "https://store.notedeck.io/registry/plugins/ai-reply-draft/icon.svg",
       "contract": {
         "runsOn": [
           "notedeck"
@@ -49,12 +217,10 @@
           "drafts.create"
         ],
         "mkApi": [
-          "users/notes"
+          "notes/conversation"
         ],
         "hooks": [
-          "note_action",
-          "post_form_action",
-          "user_action"
+          "note_action"
         ],
         "external": false,
         "unresolved": [],
@@ -1337,6 +1503,58 @@
         "permissions": [],
         "ndCalls": [],
         "mkApi": [
+          "users/show"
+        ],
+        "hooks": [
+          "user_action"
+        ],
+        "external": false,
+        "unresolved": [],
+        "misskeyScopes": [
+          "read:account"
+        ]
+      }
+    },
+    {
+      "id": "profile-stats",
+      "name": "プロフィール統計",
+      "version": "1.0.0",
+      "author": "hitalin",
+      "description": "ユーザーメニューから直近ノート最大 100 件を集計し、投稿の内訳 (投稿・リプライ・リノート・引用)・活動時間帯・文章量・よく使うハッシュタグとカスタム絵文字を表示。AI を使わない統計のみで、集計はクライアント内で完結し外部送信や保存は行わない。AI に人物像を要約させたい場合はスキル profile-radar を参照",
+      "category": "utility",
+      "capabilities": [
+        "misskey-api"
+      ],
+      "tags": [
+        "profile",
+        "stats",
+        "user-menu",
+        "analysis"
+      ],
+      "sourceUrl": "https://store.notedeck.io/registry/plugins/profile-stats/plugin.is",
+      "apiUrl": "https://store.notedeck.io/registry/plugins/profile-stats/api.json",
+      "sha512": "deedfd5e4943cd144c7d37b9ca37c05df8e82a30873304ab24fde3022c1052d1ae52ad277fbb294a13dbed131155a6be6e593c66fb2001c973d0da4000b3bb72",
+      "createdAt": "2026-12-07T20:37:39+09:00",
+      "updatedAt": "2026-12-07T20:37:39+09:00",
+      "authorUrl": "https://github.com/hitalin",
+      "license": "MIT",
+      "locales": {
+        "en": {
+          "name": "Profile Stats",
+          "description": "From the user menu, tallies up to 100 of a user's recent notes and shows the breakdown (posts, replies, renotes, quotes), active hours, text length, and most-used hashtags and custom emojis. Statistics only, no AI; everything is computed inside the client, with nothing sent externally or stored. For an AI-written summary of a person, see the profile-radar skill."
+        }
+      },
+      "iconUrl": "https://store.notedeck.io/registry/plugins/profile-stats/icon.svg",
+      "contract": {
+        "runsOn": [
+          "notedeck",
+          "misskey-web"
+        ],
+        "profile": "readonly",
+        "permissions": [],
+        "ndCalls": [],
+        "mkApi": [
+          "users/notes",
           "users/show"
         ],
         "hooks": [

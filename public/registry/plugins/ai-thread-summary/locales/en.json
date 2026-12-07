@@ -1,0 +1,5 @@
+{
+  "sourceHash": "e3176d064cd3",
+  "name": "AI Thread Summary",
+  "description": "From a note's “…” menu, gathers the notes it replies to (up to 30) and its direct replies (up to 30) into a chronological, speaker-labelled thread and summarizes it with the AI connected to NoteDeck. A short note with no thread is declined without any charge. Each run sends the text of those notes to the AI provider you connected and incurs API charges under your plan. If the selected note has a CW it asks before sending; for other notes in the thread only the CW label is sent, and direct notes are never sent. Successor to the summarize action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+}

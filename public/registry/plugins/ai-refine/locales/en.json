@@ -1,0 +1,5 @@
+{
+  "sourceHash": "d8b2848c68cf",
+  "name": "AI Refine",
+  "description": "Adds “AI 校正 (誤字のみ)” (typos only), “AI 推敲 (丁寧に)” (more polite) and “AI 推敲 (短く)” (shorter) buttons to the post form, which fix your draft with the AI connected to NoteDeck. Writing an instruction in the settings adds a custom button. The result is shown in a confirmation dialog before it replaces the draft, and nothing happens when there is nothing to fix. The AI is told to keep mentions, URLs, hashtags, emojis and MFM intact. Each run sends your draft text to the AI provider you connected and incurs API charges under your plan. Drafts over 2000 characters are not supported. Successor to the refine action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+}

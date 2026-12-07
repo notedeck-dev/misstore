@@ -1,0 +1,23 @@
+{
+  "id": "ai-refine",
+  "name": "AI 推敲",
+  "version": "1.0.0",
+  "author": "NoteDeck",
+  "authorUrl": "https://github.com/notedeck-dev",
+  "description": "投稿フォームに「AI 校正 (誤字のみ)」「AI 推敲 (丁寧に)」「AI 推敲 (短く)」のボタンを追加し、NoteDeck に接続した AI で下書きを直す。設定に指示文を書くとカスタムのボタンも増やせる。結果は確認ダイアログで見てから下書きを置き換え、直す箇所が無ければ何もしない。メンション・URL・ハッシュタグ・絵文字・MFM は残すよう指示する。実行のたびに下書き本文が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。2000 字を超える下書きは非対応。ai-actions の推敲の後継。手元の CLI (ACP) を AI 接続にしている場合は動作しません (notedeck#1463)。API キーの接続を選んでください",
+  "license": "MIT",
+  "category": "posting",
+  "capabilities": [
+    "notedeck-api"
+  ],
+  "tags": [
+    "ai",
+    "post-form",
+    "proofread",
+    "rewrite"
+  ],
+  "permissions": [
+    "ai.invoke"
+  ],
+  "minNoteDeckVersion": "1.52.0"
+}

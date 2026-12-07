@@ -1,0 +1,5 @@
+{
+  "sourceHash": "c0cb39a38547",
+  "name": "AI Translate",
+  "description": "Translate a note from its “…” menu with the AI connected to NoteDeck. A renote without text translates the original, and a quote translates the quoted note too (a quoted note with a CW is not sent and not translated). You can set the target language and the tone of the translation; when the target is Japanese and the note already looks Japanese, it asks before sending. Each run sends the note body and CW (including the quoted note) to the AI provider you connected and incurs API charges under your plan. CW notes ask for confirmation first. Successor to the translate action of ai-actions. Does not work when the AI connection is a local CLI (ACP) (notedeck#1463); choose an API-key connection instead."
+}
