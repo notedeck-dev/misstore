@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T11:46:39.155Z",
+  "updatedAt": "2026-12-07T11:55:14.898Z",
   "plugins": [
     {
       "id": "ai-thread-summary",
@@ -21,8 +21,8 @@
       "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-thread-summary/plugin.is",
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-thread-summary/api.json",
       "sha512": "e464d46c9f003c50ee973ed2f0d9e42bff90bea2173f52627f9bb14c9442653cf04cc4ffced9ded1843222c9f77d3bdd8dbec232af5601ab2911ea0b4d4118f4",
-      "createdAt": "2026-12-07T11:46:39.230Z",
-      "updatedAt": "2026-12-07T11:46:39.230Z",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
@@ -79,8 +79,8 @@
       "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-refine/plugin.is",
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-refine/api.json",
       "sha512": "91939ab8f2d65264b9328fb6efbc1650f8ecf2d072ea24ffae271c053e3f750ac34ae2daf17060f04e8460fbf29e42555e480e639ce80966c49c08ffa27b9116",
-      "createdAt": "2026-12-07T11:46:39.157Z",
-      "updatedAt": "2026-12-07T11:46:39.157Z",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
@@ -133,8 +133,8 @@
       "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-translate/plugin.is",
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-translate/api.json",
       "sha512": "d9f2165a02002aa622bf14b484251db8dd7b248ea831f3b2126f720ba3a6595fbbc66b9d056c078b2c566be8643bcb775e5b9e283aa2641d191c8d1bef4a5f45",
-      "createdAt": "2026-12-07T11:46:39.265Z",
-      "updatedAt": "2026-12-07T11:46:39.265Z",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
@@ -188,8 +188,8 @@
       "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-reply-draft/plugin.is",
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-reply-draft/api.json",
       "sha512": "1c4baf4492991eb94fc62de6ac4bc0ec415a8b4f89c8bd22d9dcba2c1cb1cc7f56ee67b96ba539394879926e08d536706ffca048fd11ac914609c16ab75208a1",
-      "createdAt": "2026-12-07T11:46:39.196Z",
-      "updatedAt": "2026-12-07T11:46:39.196Z",
+      "createdAt": "2026-12-07T20:54:36+09:00",
+      "updatedAt": "2026-12-07T20:54:36+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {
