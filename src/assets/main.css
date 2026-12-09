@@ -126,14 +126,6 @@ body {
 .nav-brand img { width: 24px; height: 24px; border-radius: var(--radius-2xs); }
 .nav-brand b { font-weight: 800; }
 
-.nav-brand span {
-  background: var(--accent-grad);
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-@media (forced-colors: active) { .nav-brand span { color: CanvasText; -webkit-text-fill-color: CanvasText; } }
-
 @media (max-width: 1200px) { .nav-brand { margin: 0 auto; padding-right: 0; border-right: none; } }
 
 /* Nav items */
