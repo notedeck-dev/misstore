@@ -27,7 +27,8 @@
   --text:          oklch(94.9% 0.002 125.6);
   --text-sub:      oklch(84.5% 0.002 125.6);
   --text-muted:    oklch(66.0% 0.002 125.6);  /* lifted from #888 → 4.6:1 on --bg */
-  --nav-bg:        oklch(23.5% 0.004 125.6 / 0.72);
+  --nav-bg:        oklch(30% 0.004 125.6 / 0.8);
+  --nav-button:    oklch(100% 0 0 / 0.13);
   --input-bg:      oklch(100% 0 0 / 0.06);
   --footer-bg:     oklch(0% 0 0 / 0.18);
   --danger:        oklch(67.1% 0.145 17.0);
@@ -109,7 +110,8 @@
     --text:          oklch(25.2% 0.004 125.6);
     --text-sub:      oklch(38.7% 0.004 125.6);
     --text-muted:    oklch(52.0% 0.004 125.6);  /* darkened from #777 → 4.7:1 on --bg */
-    --nav-bg:        oklch(97.0% 0.003 125.6 / 0.72);
+    --nav-bg:        oklch(98.7% 0.003 125.6 / 0.8);
+    --nav-button:    oklch(0% 0 0 / 0.06);
     --input-bg:      oklch(0% 0 0 / 0.04);
     --footer-bg:     oklch(100% 0 0 / 0.55);
     --danger:        oklch(52.0% 0.170 25.0);
@@ -132,7 +134,8 @@
   --text:          oklch(25.2% 0.004 125.6);
   --text-sub:      oklch(38.7% 0.004 125.6);
   --text-muted:    oklch(52.0% 0.004 125.6);
-  --nav-bg:        oklch(97.0% 0.003 125.6 / 0.72);
+  --nav-bg:        oklch(98.7% 0.003 125.6 / 0.8);
+  --nav-button:    oklch(0% 0 0 / 0.06);
   --input-bg:      oklch(0% 0 0 / 0.04);
   --footer-bg:     oklch(100% 0 0 / 0.55);
   --danger:        oklch(52.0% 0.170 25.0);
@@ -154,7 +157,8 @@
   --text:          oklch(94.9% 0.002 125.6);
   --text-sub:      oklch(84.5% 0.002 125.6);
   --text-muted:    oklch(66.0% 0.002 125.6);
-  --nav-bg:        oklch(23.5% 0.004 125.6 / 0.72);
+  --nav-bg:        oklch(30% 0.004 125.6 / 0.8);
+  --nav-button:    oklch(100% 0 0 / 0.13);
   --input-bg:      oklch(100% 0 0 / 0.06);
   --footer-bg:     oklch(0% 0 0 / 0.18);
   --danger:        oklch(67.1% 0.145 17.0);
