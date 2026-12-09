@@ -779,8 +779,7 @@ body {
 
 /* ===== Detail Page ===== */
 .detail-body {
-  /* ソース表示欄を広く取る: 本文カラムが一覧幅 (760px) の 1.5 倍 = 1140px になる幅 */
-  max-width: 1500px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: var(--space-md) var(--space-lg) var(--space-2xl);
 }
@@ -1173,7 +1172,7 @@ body {
   margin: 0;
   padding: var(--space-md) var(--space-md);
   overflow-x: auto;
-  max-height: 480px;
+  max-height: 720px;
   tab-size: 2;
   background: transparent !important;
 }
@@ -1265,6 +1264,7 @@ body {
 @media (max-width: 900px) {
   .store-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .detail-layout { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .code-block-body pre { max-height: 480px; }
   .detail-side { position: static; }
   .detail-sidebar { position: static; top: auto; }
 }
