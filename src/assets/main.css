@@ -779,7 +779,8 @@ body {
 
 /* ===== Detail Page ===== */
 .detail-body {
-  max-width: var(--content-width);
+  /* ソース表示欄を広く取る: 本文カラムが一覧幅 (760px) の 1.5 倍 = 1140px になる幅 */
+  max-width: 1500px;
   margin: 0 auto;
   padding: var(--space-md) var(--space-lg) var(--space-2xl);
 }
