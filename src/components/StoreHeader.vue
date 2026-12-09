@@ -85,7 +85,7 @@ function closeMenus() {
         </button>
         <a :href="localePath('/')" class="nav-brand" @click.prevent="switchTab('home')">
           <img
-            src="https://raw.githubusercontent.com/notedeck-dev/notedeck/main/src-tauri/icons/32x32.png"
+            :src="'/logo.svg'"
             alt=""
           />
           <b class="text-gradient">MisStore</b>
