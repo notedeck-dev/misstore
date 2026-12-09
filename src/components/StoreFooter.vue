@@ -17,7 +17,7 @@ const FOOTER_LINKS = [
 <template>
   <!-- Hub GFooter / NoteDeck HubFooter 相当: 中央寄せのリンク列 + © -->
   <footer class="store-footer">
-    <p class="footer-mark">mis<span>store</span></p>
+    <p class="footer-mark"><span class="text-gradient">misstore</span></p>
     <p class="footer-say">{{ t.footer.say }}</p>
     <nav class="footer-links" :aria-label="t.footer.links">
       <a v-for="link in FOOTER_LINKS" :key="link.href" :href="link.href" target="_blank" rel="noopener">
@@ -42,13 +42,6 @@ const FOOTER_LINKS = [
   font-size: var(--text-lg);
   font-weight: 800;
   color: var(--text);
-}
-
-.footer-mark span {
-  background: var(--accent-grad);
-  color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
 }
 
 .footer-say {
@@ -78,9 +71,5 @@ const FOOTER_LINKS = [
 .footer-copyright {
   margin-top: var(--space-md);
   opacity: 0.7;
-}
-
-@media (forced-colors: active) {
-  .footer-mark span { color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
 </style>
