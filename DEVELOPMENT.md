@@ -69,4 +69,8 @@ pnpm run dev       # 開発サーバー
 | `pnpm run preview` | ビルド結果のプレビュー |
 | `pnpm run typecheck` | 型チェックのみ |
 | `pnpm run registry:build` | レジストリインデックスの再生成 |
+| `pnpm run icons:sync` | lucide-static / simple-icons から各アイテムの `icon.svg` をコピー |
+| `pnpm run i18n:lint` | UI 辞書の訳の置き去り (原文だけ更新) を検出 |
+| `pnpm run contract:sync` | NoteDeck の正本から契約スナップショットを再生成 ([contract-check.md](docs/design/contract-check.md)) |
+| `pnpm run contract:verify` | 配布物を契約スナップショットと照合する契約テスト |
 | `pnpm run deploy` | Cloudflare Workers へデプロイ |
