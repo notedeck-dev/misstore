@@ -17,7 +17,7 @@ const FOOTER_LINKS = [
 <template>
   <!-- Hub GFooter / NoteDeck HubFooter 相当: 中央寄せのリンク列 + © -->
   <footer class="store-footer">
-    <p class="footer-mark"><span class="text-gradient">misstore</span></p>
+    <p class="footer-mark"><span class="text-gradient">MisStore</span></p>
     <p class="footer-say">{{ t.footer.say }}</p>
     <nav class="footer-links" :aria-label="t.footer.links">
       <a v-for="link in FOOTER_LINKS" :key="link.href" :href="link.href" target="_blank" rel="noopener">
