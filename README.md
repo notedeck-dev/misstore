@@ -39,7 +39,7 @@ Thanks to [NoteDeck](https://github.com/notedeck-dev/notedeck), the deck that wi
 
 ## License
 
-MIT
+[AGPL-3.0-only](LICENSE)。レジストリ (`public/registry/`) の各拡張は、それぞれの `license` に従う。
 
 ---
 
