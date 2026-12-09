@@ -1,0 +1,14 @@
+{
+  "id": "tl-digest",
+  "name": "TL ダイジェスト",
+  "version": "1.0.0",
+  "author": "@hitalin",
+  "authorUrl": "https://github.com/hitalin",
+  "description": "しばらく NoteDeck を見ていなかった間のホーム TL を、NoteDeck に接続した AI が話題ごと (最大 5 件) にまとめる。不在から戻ると「◯時間ぶり・新着 ◯件」と知らせ、[まとめる] を押して件数と字数の確認に同意したときだけ送信する (設定で自動にもできる)。実行のたびにホーム TL のノート本文 (最大 100 件、1 件 200 字まで) と投稿者名が接続先の AI プロバイダへ送信され、契約に応じた API 料金が発生する。送るのは公開・ホームのノートだけで、ダイレクト・フォロワー限定・ローカルのみ・自分の投稿・ワードミュートに一致するノートは送らない (正規表現のミュートは判定できない)。CW 付きは既定で注意書きだけを送る。話題から元のノートを開ける。不在の判定は「ウィジェットが動いていなかった時間」で、既定は 30 分以上、遡るのは最大 24 時間。misskey-tempura の TL ダイジェストを参考にした",
+  "icon": "ti-news",
+  "autoRun": true,
+  "category": "display",
+  "capabilities": ["notedeck-api", "misskey-api", "misskey-account"],
+  "license": "MIT",
+  "tags": ["ai", "timeline", "digest", "summary", "misskey"]
+}

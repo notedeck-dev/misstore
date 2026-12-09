@@ -1,0 +1,5 @@
+{
+  "sourceHash": "91fa57ce09c9",
+  "name": "TL Digest",
+  "description": "Has the AI connected to NoteDeck summarize, by topic (up to 5), what happened on your home timeline while you were not looking at NoteDeck. When you come back it tells you how long you were away and how many new notes there are, and sends only when you press Summarize and agree to the note count and size shown (it can be made automatic in the settings). Each run sends home-timeline note text (up to 100 notes, 200 characters each) and author names to the AI provider you connected and incurs API charges under your plan. Only public and home notes are sent; direct, followers-only and local-only notes, your own notes, and notes matching your word mutes are never sent (regular-expression mutes cannot be evaluated). For CW notes only the warning text is sent by default. You can open the original notes from each topic. Away time means the time the widget was not running: 30 minutes or more by default, looking back at most 24 hours. Modeled on the TL digest of misskey-tempura."
+}
