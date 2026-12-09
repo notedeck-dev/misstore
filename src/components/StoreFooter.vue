@@ -20,7 +20,7 @@ const FOOTER_LINKS = [
     <p class="footer-mark"><span class="text-gradient">MisStore</span></p>
     <p class="footer-say">{{ t.footer.say }}</p>
     <nav class="footer-links" :aria-label="t.footer.links">
-      <a v-for="link in FOOTER_LINKS" :key="link.href" :href="link.href" target="_blank" rel="noopener">
+      <a v-for="link in FOOTER_LINKS" :key="link.href" :href="link.href">
         {{ link.text }}
       </a>
     </nav>
