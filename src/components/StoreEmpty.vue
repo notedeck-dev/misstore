@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useStore } from '@/composables/useStore'
 
-const { error } = useStore()
+const { error, retry } = useStore()
 </script>
 
 <template>
@@ -11,7 +11,10 @@ const { error } = useStore()
         <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
       </svg>
     </div>
-    <div v-if="error" class="empty-text">Failed to load data</div>
+    <template v-if="error">
+      <div class="empty-text">Failed to load data</div>
+      <button type="button" class="btn btn-plain btn-sm empty-retry" @click="retry">Retry</button>
+    </template>
     <template v-else>
       <div class="empty-text">No extensions found</div>
       <div class="empty-sub">Try a different search term</div>

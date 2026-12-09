@@ -92,35 +92,35 @@ function closeMenus() {
         </a>
         <div class="nav-items">
           <a
-            href="#themes"
+            :href="`${localePath('/')}?tab=themes`"
             :class="{ active: activeTab === 'themes' }"
             @click.prevent="switchTab('themes')"
           >
             Themes
           </a>
           <a
-            href="#plugins"
+            :href="`${localePath('/')}?tab=plugins`"
             :class="{ active: activeTab === 'plugins' }"
             @click.prevent="switchTab('plugins')"
           >
             Plugins
           </a>
           <a
-            href="#widgets"
+            :href="`${localePath('/')}?tab=widgets`"
             :class="{ active: activeTab === 'widgets' }"
             @click.prevent="switchTab('widgets')"
           >
             Widgets
           </a>
           <a
-            href="#queries"
+            :href="`${localePath('/')}?tab=queries`"
             :class="{ active: activeTab === 'queries' }"
             @click.prevent="switchTab('queries')"
           >
             Queries
           </a>
           <a
-            href="#skills"
+            :href="`${localePath('/')}?tab=skills`"
             :class="{ active: activeTab === 'skills' }"
             @click.prevent="switchTab('skills')"
           >

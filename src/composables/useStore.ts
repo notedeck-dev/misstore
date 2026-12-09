@@ -253,6 +253,11 @@ function findQuery(id: string) {
   return computed(() => queries.value.find((s) => s.id === id) ?? null)
 }
 
+function retry() {
+  error.value = false
+  load()
+}
+
 export function useStore() {
   if (!loaded.value && !error.value) load()
   return {
@@ -263,6 +268,7 @@ export function useStore() {
     queries,
     loaded,
     error,
+    retry,
     activeTab,
     query,
     category,

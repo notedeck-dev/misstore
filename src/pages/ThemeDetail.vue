@@ -6,6 +6,7 @@ import { formatDate } from '@/utils/format'
 import { useStore } from '@/composables/useStore'
 import StoreHeader from '@/components/StoreHeader.vue'
 import StoreFooter from '@/components/StoreFooter.vue'
+import StoreEmpty from '@/components/StoreEmpty.vue'
 import ThemePreview from '@/components/ThemePreview.vue'
 import CodeBlock from '@/components/CodeBlock.vue'
 import IntegrityCard from '@/components/IntegrityCard.vue'
@@ -13,7 +14,7 @@ import { useI18n } from '@/i18n'
 
 const route = useRoute()
 const { locale, t, localePath, itemText } = useI18n()
-const { loaded, findTheme, buildInstallUrl, misskeyHost } = useStore()
+const { loaded, error, findTheme, buildInstallUrl, misskeyHost } = useStore()
 const { copiedId, copy } = useCopySource()
 
 const theme = findTheme(route.params.id as string)
@@ -39,7 +40,8 @@ function openMisskeyInstall() {
   <StoreHeader />
 
   <main class="detail-body">
-    <div v-if="!loaded" class="store-loading">Loading...</div>
+    <StoreEmpty v-if="error" />
+    <div v-else-if="!loaded" class="store-loading">Loading...</div>
     <div v-else-if="!theme" class="store-empty">
       <p class="empty-text">Theme not found</p>
       <router-link :to="localePath('/')" class="detail-back">Back to Store</router-link>
@@ -78,7 +80,7 @@ function openMisskeyInstall() {
                 >
                   <svg v-if="copiedId !== theme.id" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
                   <svg v-else width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  {{ copiedId === theme.id ? 'Copied!' : 'Copy Source URL' }}
+                  {{ copiedId === theme.id ? 'Copied!' : 'Copy Source' }}
                 </button>
               </div>
               <!-- VS Marketplace の "Installation" ブロック: 入力 + Install を一段で -->

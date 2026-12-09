@@ -6,13 +6,14 @@ import { formatDate } from '@/utils/format'
 import { useStore } from '@/composables/useStore'
 import StoreHeader from '@/components/StoreHeader.vue'
 import StoreFooter from '@/components/StoreFooter.vue'
+import StoreEmpty from '@/components/StoreEmpty.vue'
 import CodeBlock from '@/components/CodeBlock.vue'
 import IntegrityCard from '@/components/IntegrityCard.vue'
 import { useI18n } from '@/i18n'
 
 const route = useRoute()
 const { locale, t, localePath, itemText } = useI18n()
-const { loaded, findQuery } = useStore()
+const { loaded, error, findQuery } = useStore()
 const { copiedId, copy } = useCopySource()
 
 const entry = findQuery(route.params.id as string)
@@ -22,7 +23,8 @@ const entry = findQuery(route.params.id as string)
   <StoreHeader />
 
   <main class="detail-body">
-    <div v-if="!loaded" class="store-loading">Loading...</div>
+    <StoreEmpty v-if="error" />
+    <div v-else-if="!loaded" class="store-loading">Loading...</div>
     <div v-else-if="!entry" class="store-empty">
       <p class="empty-text">Query not found</p>
       <router-link :to="localePath('/')" class="detail-back">Back to Store</router-link>
