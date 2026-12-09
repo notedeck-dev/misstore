@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { CAPABILITY_LABELS, WIDGET_CATEGORY_LABELS } from '@/types'
 import { useCopySource } from '@/composables/useCopySource'
@@ -19,6 +20,10 @@ const { loaded, error, findWidget } = useStore()
 const { copiedId, copy } = useCopySource()
 
 const widget = findWidget(route.params.id as string)
+
+watchEffect(() => {
+  if (widget.value) document.title = `${itemText(widget.value).name} | MisStore`
+})
 </script>
 
 <template>
@@ -37,6 +42,8 @@ const widget = findWidget(route.params.id as string)
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Store
         </router-link>
+        <span class="breadcrumb-sep">/</span>
+        <router-link :to="{ path: localePath('/'), query: { tab: 'widgets' } }" class="detail-back">Widgets</router-link>
         <span class="breadcrumb-sep">/</span>
         <span>{{ itemText(widget).name }}</span>
       </div>
@@ -115,7 +122,12 @@ const widget = findWidget(route.params.id as string)
               <div v-if="widget.tags.length" class="detail-info-item">
                 <dt>Tags</dt>
                 <dd class="detail-tags">
-                  <span v-for="tag in widget.tags" :key="tag" class="detail-tag">{{ tag }}</span>
+                  <router-link
+                    v-for="tag in widget.tags"
+                    :key="tag"
+                    :to="{ path: localePath('/'), query: { tab: 'widgets', q: tag } }"
+                    class="detail-tag"
+                  >{{ tag }}</router-link>
                 </dd>
               </div>
             </dl>

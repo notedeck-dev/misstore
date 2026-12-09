@@ -21,6 +21,13 @@ function switchTab(tab: 'home' | 'plugins' | 'themes' | 'widgets' | 'skills' | '
   }
 }
 
+// 一覧の外 (詳細ページなど) では打鍵で絞り込めないので、Enter でストアの検索結果へ送る
+function submitSearch() {
+  if (route.name === 'store' || !query.value.trim()) return
+  activeTab.value = 'home'
+  router.push({ path: localePath('/'), query: { q: query.value } })
+}
+
 const colorModeLabel = computed(() => t.value.nav.colorModes[colorMode.value])
 
 // 各言語の同じページ。UI 辞書は全ページ共通なので、どのページにも対応先がある。
@@ -135,6 +142,8 @@ function closeMenus() {
               v-model="query"
               type="text"
               :placeholder="t.nav.search"
+              :aria-label="t.nav.search"
+              @keydown.enter="submitSearch"
               class="search-input"
             />
           </div>

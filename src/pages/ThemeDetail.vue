@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCopySource } from '@/composables/useCopySource'
 import { formatDate } from '@/utils/format'
@@ -18,6 +18,10 @@ const { loaded, error, findTheme, buildInstallUrl, misskeyHost } = useStore()
 const { copiedId, copy } = useCopySource()
 
 const theme = findTheme(route.params.id as string)
+
+watchEffect(() => {
+  if (theme.value) document.title = `${itemText(theme.value).name} | MisStore`
+})
 
 const misskeyTheme = computed(() => {
   if (!theme.value) return null
@@ -52,6 +56,8 @@ function openMisskeyInstall() {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Store
         </router-link>
+        <span class="breadcrumb-sep">/</span>
+        <router-link :to="{ path: localePath('/'), query: { tab: 'themes' } }" class="detail-back">Themes</router-link>
         <span class="breadcrumb-sep">/</span>
         <span>{{ itemText(theme).name }}</span>
       </div>
@@ -130,7 +136,12 @@ function openMisskeyInstall() {
               <div v-if="theme.tags.length" class="detail-info-item">
                 <dt>Tags</dt>
                 <dd class="detail-tags">
-                  <span v-for="tag in theme.tags" :key="tag" class="detail-tag">{{ tag }}</span>
+                  <router-link
+                    v-for="tag in theme.tags"
+                    :key="tag"
+                    :to="{ path: localePath('/'), query: { tab: 'themes', q: tag } }"
+                    class="detail-tag"
+                  >{{ tag }}</router-link>
                 </dd>
               </div>
             </dl>

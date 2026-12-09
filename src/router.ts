@@ -40,6 +40,8 @@ const router = createRouter({
 })
 
 router.afterEach((to) => {
+  // 詳細ページは読み込み後に自分の名前で上書きする
+  document.title = 'MisStore - NoteDeck Store'
   document.documentElement.lang = localeOf(to.params.locale)
 })
 

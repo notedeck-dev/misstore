@@ -53,6 +53,14 @@ function rebaseIconUrl<T extends { iconUrl?: string }>(item: T): T {
   }
 }
 
+// 検索の同一視: 全角 / 半角 (NFKC)、大文字 / 小文字、カタカナ / ひらがな (Hub のサーバー検索と同じ考え方)
+function norm(s: string): string {
+  return s
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
+}
+
 async function load() {
   try {
     const [pRes, tRes, wRes, sRes, cRes] = await Promise.all([
@@ -84,18 +92,18 @@ function textMatches(item: { name: string; description: string; locales?: ItemLo
   for (const tr of Object.values(item.locales ?? {})) {
     if (tr) texts.push(tr.name ?? '', tr.description)
   }
-  return texts.some((text) => text.toLowerCase().includes(q))
+  return texts.some((text) => norm(text).includes(q))
 }
 
 const filteredPlugins = computed(() => {
   let items = [...plugins.value]
-  const q = query.value.toLowerCase().trim()
+  const q = norm(query.value).trim()
   if (q) {
     items = items.filter(
       (p) =>
         textMatches(p, q) ||
-        p.author.toLowerCase().includes(q) ||
-        p.tags.some((t) => t.toLowerCase().includes(q)),
+        norm(p.author).includes(q) ||
+        p.tags.some((t) => norm(t).includes(q)),
     )
   }
   if (category.value) {
@@ -112,13 +120,13 @@ const filteredPlugins = computed(() => {
 
 const filteredThemes = computed(() => {
   let items = [...themes.value]
-  const q = query.value.toLowerCase().trim()
+  const q = norm(query.value).trim()
   if (q) {
     items = items.filter(
       (t) =>
         textMatches(t, q) ||
-        t.author.toLowerCase().includes(q) ||
-        t.tags.some((tag) => tag.toLowerCase().includes(q)),
+        norm(t.author).includes(q) ||
+        t.tags.some((tag) => norm(tag).includes(q)),
     )
   }
   if (category.value) {
@@ -138,13 +146,13 @@ function sortItems<T extends { name: string; createdAt: string }>(
 
 const filteredWidgets = computed(() => {
   let items = [...widgets.value]
-  const q = query.value.toLowerCase().trim()
+  const q = norm(query.value).trim()
   if (q) {
     items = items.filter(
       (w) =>
         textMatches(w, q) ||
-        w.author.toLowerCase().includes(q) ||
-        w.tags.some((tag) => tag.toLowerCase().includes(q)),
+        norm(w.author).includes(q) ||
+        w.tags.some((tag) => norm(tag).includes(q)),
     )
   }
   if (category.value) {
@@ -158,13 +166,13 @@ const filteredWidgets = computed(() => {
 
 const filteredSkills = computed(() => {
   let items = [...skills.value]
-  const q = query.value.toLowerCase().trim()
+  const q = norm(query.value).trim()
   if (q) {
     items = items.filter(
       (s) =>
         textMatches(s, q) ||
-        s.author.toLowerCase().includes(q) ||
-        s.tags.some((tag) => tag.toLowerCase().includes(q)),
+        norm(s.author).includes(q) ||
+        s.tags.some((tag) => norm(tag).includes(q)),
     )
   }
   if (category.value) {
@@ -178,13 +186,13 @@ const filteredSkills = computed(() => {
 
 const filteredQueries = computed(() => {
   let items = [...queries.value]
-  const q = query.value.toLowerCase().trim()
+  const q = norm(query.value).trim()
   if (q) {
     items = items.filter(
       (s) =>
         textMatches(s, q) ||
-        s.author.toLowerCase().includes(q) ||
-        s.tags.some((tag) => tag.toLowerCase().includes(q)),
+        norm(s.author).includes(q) ||
+        s.tags.some((tag) => norm(tag).includes(q)),
     )
   }
   if (category.value) {
