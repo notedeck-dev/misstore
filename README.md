@@ -1,6 +1,6 @@
 <div align="center">
 
-# misstore
+# MisStore
 
 **Misskey / NoteDeck 拡張ストア — テーマ・プラグイン・ウィジェット・クエリ・スキルを探してインストール**
 
@@ -25,7 +25,7 @@
 
 ## これは何?
 
-**misstore** は Misskey と [NoteDeck](https://github.com/notedeck-dev/notedeck) の拡張を
+**MisStore** は Misskey と [NoteDeck](https://github.com/notedeck-dev/notedeck) の拡張を
 配布するストアです。[store.notedeck.io](https://store.notedeck.io) から拡張を検索・
 プレビューし、自分の Misskey インスタンスや NoteDeck にインストールできます。
 
@@ -48,7 +48,7 @@
 2. 拡張を探して詳細ページでソースを確認。
 3. インストール(Misskey の確認画面 / NoteDeck のカラムから)。
 
-利用状況(どの拡張を入れているか)は NoteDeck 側の手元で管理されます。misstore は
+利用状況(どの拡張を入れているか)は NoteDeck 側の手元で管理されます。MisStore は
 アカウントもログインも持たず、あなたのデータを一切保存しません。
 
 ## 投稿する

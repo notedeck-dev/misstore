@@ -1,6 +1,6 @@
-# Security Policy — misstore
+# Security Policy — MisStore
 
-misstore は Misskey / NoteDeck 拡張(テーマ・プラグイン・ウィジェット・クエリ・
+MisStore は Misskey / NoteDeck 拡張(テーマ・プラグイン・ウィジェット・クエリ・
 スキル)の配布ストアです。設計上のセキュリティ原則は
 [`security-principles.md`](security-principles.md)、詳細仕様は
 [`docs/design/security.md`](docs/design/security.md) にあります。

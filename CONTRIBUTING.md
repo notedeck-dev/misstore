@@ -1,4 +1,4 @@
-# Contributing — misstore
+# Contributing — MisStore
 
 アイテム(テーマ・プラグイン・ウィジェット・クエリ・スキル)の配布は
 **GitHub の Pull Request** で行います。Misskey ログインは使いません — 作者の同一性は
