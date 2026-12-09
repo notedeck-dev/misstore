@@ -13,7 +13,27 @@
 
 /* clip, never hidden — hidden creates a scroll container and breaks sticky descendants */
 html, body { overflow-x: clip; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  /* sticky ナビ (65px) の下に、Tab で送った要素やアンカーが潜らないようにする */
+  scroll-padding-top: 85px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== トップへ戻る (Hub の scrollToTopButton 相当) ===== */
+.scroll-top {
+  position: fixed; right: 32px; bottom: 32px; z-index: 100;
+  display: grid; place-content: center;
+  width: 50px; height: 50px;
+  border: none; border-radius: var(--radius-pill);
+  background: var(--chip); color: var(--chip-ink);
+  cursor: pointer;
+  opacity: 0; pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.scroll-top.shown { opacity: 0.75; pointer-events: auto; }
+.scroll-top.shown:hover { opacity: 1; }
+@media (max-width: 800px) { .scroll-top { right: 16px; bottom: 16px; } }
 
 /* ===== Focus — one ring, everywhere, never animated ===== */
 :focus-visible {
@@ -202,7 +222,8 @@ body {
   color: var(--text); font-size: var(--text-sm); font-weight: 600; text-decoration: none;
 }
 .nav-lang-menu a:hover { background: var(--surface-hover); }
-.nav-lang-menu a.current { color: var(--accent-text); }
+.nav-lang-menu a.current { color: var(--accent-text); font-weight: 700; }
+.nav-lang-menu a.current::before { content: '•'; margin-right: var(--space-2xs); }
 
 /* Color mode icon visibility */
 [data-color-mode="system"] .icon-sun,
@@ -1042,6 +1063,7 @@ body {
   border: 1px solid var(--border);
   font-size: var(--text-2xs);
   color: var(--text-muted);
+  text-decoration: none;
   transition: color var(--duration-base), border-color var(--duration-base);
 }
 

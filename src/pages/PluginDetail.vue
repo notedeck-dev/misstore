@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import { CAPABILITY_LABELS, PLUGIN_CATEGORY_LABELS } from '@/types'
 import { useCopySource } from '@/composables/useCopySource'
@@ -19,6 +20,10 @@ const { loaded, error, findPlugin, buildInstallUrl, misskeyHost } = useStore()
 const { copiedId, copy } = useCopySource()
 
 const plugin = findPlugin(route.params.id as string)
+
+watchEffect(() => {
+  if (plugin.value) document.title = `${itemText(plugin.value).name} | MisStore`
+})
 
 function openMisskeyInstall() {
   if (!plugin.value) return
@@ -43,6 +48,8 @@ function openMisskeyInstall() {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
           Store
         </router-link>
+        <span class="breadcrumb-sep">/</span>
+        <router-link :to="{ path: localePath('/'), query: { tab: 'plugins' } }" class="detail-back">Plugins</router-link>
         <span class="breadcrumb-sep">/</span>
         <span>{{ itemText(plugin).name }}</span>
       </div>
@@ -142,7 +149,12 @@ function openMisskeyInstall() {
               <div v-if="plugin.tags.length" class="detail-info-item">
                 <dt>Tags</dt>
                 <dd class="detail-tags">
-                  <span v-for="tag in plugin.tags" :key="tag" class="detail-tag">{{ tag }}</span>
+                  <router-link
+                    v-for="tag in plugin.tags"
+                    :key="tag"
+                    :to="{ path: localePath('/'), query: { tab: 'plugins', q: tag } }"
+                    class="detail-tag"
+                  >{{ tag }}</router-link>
                 </dd>
               </div>
             </dl>
