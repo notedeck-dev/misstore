@@ -102,7 +102,7 @@ function go(tab: Kind) {
           <!-- Hub の Mi3d の位置にアプリアイコン -->
           <div class="home-hero-visual" aria-hidden="true">
             <img
-              src="https://raw.githubusercontent.com/notedeck-dev/notedeck/main/src-tauri/icons/128x128@2x.png"
+              :src="'/logo.svg'"
               alt=""
               class="home-hero-icon"
               width="256"
