@@ -25,7 +25,7 @@ const {
   activeTab, category, sort, query, misskeyHost,
   onlyMisskeyWeb, onlyStandardProfile,
   filteredPlugins, filteredThemes, filteredWidgets, filteredSkills, filteredQueries,
-  loaded, pluginCategories, widgetCategories, skillCategories, queryCategories, resultCount,
+  loaded, error, pluginCategories, widgetCategories, skillCategories, queryCategories, resultCount,
   plugins, themes, widgets, skills, queries,
 } = useStore()
 const { t } = useI18n()
@@ -179,7 +179,8 @@ const kindTotal = computed(() => ({
     </div>
 
     <main class="store-body">
-      <template v-if="loaded">
+      <StoreEmpty v-if="error" />
+      <template v-else-if="loaded">
         <template v-if="activeTab === 'plugins'">
           <div v-if="filteredPlugins.length" class="store-grid">
             <PluginItem v-for="p in filteredPlugins" :key="p.id" :plugin="p" />

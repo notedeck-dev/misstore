@@ -754,6 +754,7 @@ body {
 .empty-icon { margin-bottom: var(--space-md); opacity: 0.25; }
 .empty-text { font-size: var(--text-lg); font-weight: 600; color: var(--text-sub); }
 .empty-sub { font-size: var(--text-sm); margin-top: var(--space-xs); opacity: 0.7; }
+.empty-retry { margin-top: var(--space-md); }
 
 /* ===== Detail Page ===== */
 .detail-body {

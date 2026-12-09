@@ -13,7 +13,7 @@ import { useI18n } from '@/i18n'
 // 投稿の入口: GitHub の新規ファイル画面を meta.json の雛形つきで開く (書き込み権限が無ければ GitHub が自動で fork し、保存時に PR を提案する)
 const newItemUrl = "https://github.com/notedeck-dev/misstore/new/main?filename=public%2Fregistry%2Fplugins%2Fmy-plugin%2Fmeta.json&value=%7B%0A++%22id%22%3A+%22my-plugin%22%2C%0A++%22name%22%3A+%22My+Plugin%22%2C%0A++%22version%22%3A+%221.0.0%22%2C%0A++%22author%22%3A+%22%40you%22%2C%0A++%22description%22%3A+%22%E4%BD%95%E3%82%92%E3%81%99%E3%82%8B%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E3%81%8B+1%E3%80%9C2+%E6%96%87%E3%81%A7%22%2C%0A++%22category%22%3A+%22utility%22%2C%0A++%22tags%22%3A+%5B%0A++++%22tag1%22%0A++%5D%0A%7D%0A"
 const {
-  plugins, themes, widgets, skills, queries, loaded, activeTab, query,
+  plugins, themes, widgets, skills, queries, loaded, error, activeTab, query,
   filteredPlugins, filteredThemes, filteredWidgets, filteredSkills, filteredQueries,
 } = useStore()
 const { t } = useI18n()
@@ -198,7 +198,8 @@ function go(tab: Kind) {
         </a>
       </nav>
 
-      <template v-if="loaded">
+      <StoreEmpty v-if="error" />
+      <template v-else-if="loaded">
         <!-- VS Marketplace の "Recently Added" rail を種別ごとに -->
         <section v-if="recentThemes.length" class="home-rail home-rail-recent">
           <div class="rail-head rail-head-split">
