@@ -173,7 +173,7 @@ body {
   display: grid;
   place-content: center;
   width: 40px; height: 40px;
-  background: var(--surface);
+  background: var(--nav-button);
   border: none;
   border-radius: var(--radius-pill);
   color: var(--text);
@@ -182,7 +182,7 @@ body {
   text-decoration: none;
 }
 
-.nav-right-button:hover { background: var(--surface-hover); }
+.nav-right-button:hover { background: color-mix(in oklch, var(--nav-button), var(--text) 8%); }
 
 /* 言語スイッチャー。ボタンはアイコンだけ (misskey-hub と同じ) で、今の言語はメニューで示す */
 .nav-lang { position: relative; }
