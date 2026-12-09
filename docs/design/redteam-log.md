@@ -1,4 +1,4 @@
-# Red-team Log — misstore security spec
+# Red-team Log — MisStore security spec
 
 セキュリティ仕様(security-principles.md / docs/design/security.md)に対する
 批判的検証の記録。各ラウンドで独立した攻撃者視点をぶつけ、反証を判定し、
@@ -220,8 +220,8 @@ fractureiser はいずれも既存物への小差分でレビュー通過。既�
 
 **R1-S. MiAuth 導入自体がフィッシング面を増やす — CONFIRMED(「攻撃面ほぼ不変」は店側のみ)**
 静的サイトゆえ偽ストアが完全コピー可能。偽 `store-notedeck.io` が `permission=write:*`
-付き MiAuth に誘導、被害者の Misskey が出す確認画面は本物。misstore の権限ゼロ設計が
-逆にユーザーを「権限を確認しない MiAuth」に慣らす。→ ログイン画面に「misstore は権限を
+付き MiAuth に誘導、被害者の Misskey が出す確認画面は本物。MisStore の権限ゼロ設計が
+逆にユーザーを「権限を確認しない MiAuth」に慣らす。→ ログイン画面に「MisStore は権限を
 一切要求しません。権限が並ぶ確認画面は偽サイトです」を常時表示(権限ゼロを逆手に)。
 公式ドメイン固定 + 類似監視。**ライブラリをログイン不要(ローカル + エクスポート)でも
 使えるようにしログインを任意化**(S7 自身がライブラリ = ID リストで完結と認めている)。

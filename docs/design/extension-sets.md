@@ -1,6 +1,6 @@
 # 拡張セット(宣言ファイルによるまとめてインストール)— 設計メモ
 
-状態: 提案(2026-10-12)。misstore 側の配布形式と NoteDeck 側の取り込みを分けて書く。
+状態: 提案(2026-10-12)。MisStore 側の配布形式と NoteDeck 側の取り込みを分けて書く。
 
 ## 動機
 
@@ -11,7 +11,7 @@ PKM 7 件、reading-list プラグインとウィジェットの対)。今は 1 
 
 VS Code の体験を手本にする。
 
-| VS Code | NoteDeck / misstore での対応 |
+| VS Code | NoteDeck / MisStore での対応 |
 |---|---|
 | `.vscode/extensions.json` の `recommendations` | **セット**: ストアが配布する「おすすめの組」。開くと未導入分が提案される |
 | Profiles / Settings Sync | **自分の構成の書き出し・取り込み**: 導入済み配布物を同じ形式で書き出し、別端末や友人へ渡す |
@@ -19,7 +19,7 @@ VS Code の体験を手本にする。
 
 ## 形式(案)
 
-ストアも NoteDeck も同じ 1 つの JSON を読む。misstore は `public/registry/sets/<id>/set.json`
+ストアも NoteDeck も同じ 1 つの JSON を読む。MisStore は `public/registry/sets/<id>/set.json`
 として配布し、ユーザーは手元のファイルや URL からも取り込める。
 
 ```json
@@ -44,14 +44,14 @@ VS Code の体験を手本にする。
 ```
 
 - `items` は「このセットを入れる = 全部入れる」もの。`recommendations` は提案だけで自動では入れない
-- 各要素はストアの `kind` と `id`(= storeId)で指し、取り込み側は misstore の index から
+- 各要素はストアの `kind` と `id`(= storeId)で指し、取り込み側は MisStore の index から
   `apiUrl` と `sha512` を解決してから既存の `*.install` capability で入れる(sha 検証は従来どおり)
 - 要素ごとの任意フィールドは種別固有の「入れた直後の状態」だけに限る:
   `widget.autoRun`、`theme.apply`(入れてすぐ適用)、`skill.mode` は書かない(配布物側の mode を尊重)
 - 設定値(プラグインの config、Secret Vault の接続)はセットに含めない。ストアがユーザーデータを
   持たない原則(security-principles P6)と、設定の中に鍵が入りうることから
 
-## ストア側(misstore)
+## ストア側(MisStore)
 
 1. 種別 `sets` を追加: `public/registry/sets/<id>/set.json` + `meta.json`(name / description /
    author / tags)。`registry:build` が `sets.json` を生成し、各要素の存在と sha を検証する

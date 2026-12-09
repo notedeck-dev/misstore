@@ -1,4 +1,4 @@
-# Security Design — misstore
+# Security Design — MisStore
 
 [`security-principles.md`](../../security-principles.md)(P1–P7、ロック文書)から
 導出される**仕様層**。批判的検証の記録は [`redteam-log.md`](redteam-log.md)。
