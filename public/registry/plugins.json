@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T12:23:22.752Z",
+  "updatedAt": "2026-12-09T06:44:23.546Z",
   "plugins": [
     {
       "id": "ai-thread-summary",
@@ -79,8 +79,8 @@
       "sourceUrl": "https://store.notedeck.io/registry/plugins/ai-profile/plugin.is",
       "apiUrl": "https://store.notedeck.io/registry/plugins/ai-profile/api.json",
       "sha512": "aa498fd93514029915da25d1260a3a8a2cb6044bdfd6fa3f688a0b0378ef7bd6182a72d86f98263c9d2a5fc24cfd8088f339ce000b5db5074422dc91da983704",
-      "createdAt": "2026-12-07T12:23:22.753Z",
-      "updatedAt": "2026-12-07T12:23:22.753Z",
+      "createdAt": "2026-12-07T21:26:49+09:00",
+      "updatedAt": "2026-12-07T21:26:49+09:00",
       "authorUrl": "https://github.com/notedeck-dev",
       "license": "MIT",
       "locales": {

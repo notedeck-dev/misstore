@@ -116,6 +116,7 @@ const ICON_MAP = {
   'widgets/federation-radar': { pack: 'lucide', name: 'radar' },
   'widgets/reading-list-widget': { pack: 'lucide', name: 'book-open-check' },
   'widgets/emoji-usage': { pack: 'lucide', name: 'thumbs-up' },
+  'widgets/tl-digest': { pack: 'lucide', name: 'newspaper' },
   'queries/keyword-hide': { pack: 'lucide', name: 'volume-x' },
   'queries/local-only': { pack: 'lucide', name: 'map-pin' },
   'queries/calm-timeline': { pack: 'lucide', name: 'coffee' },
