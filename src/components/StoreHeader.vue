@@ -133,7 +133,7 @@ function closeMenus() {
           >
             Skills
           </a>
-          <a href="https://notedeck.io" target="_blank" rel="noopener">NoteDeck</a>
+          <a href="https://notedeck.io">NoteDeck</a>
         </div>
         <div class="nav-right">
           <div class="nav-search">
@@ -242,8 +242,6 @@ function closeMenus() {
       <a
         href="https://notedeck.io"
         class="nav-mobile-item"
-        target="_blank"
-        rel="noopener"
         @click="mobileOpen = false"
       >
         NoteDeck
