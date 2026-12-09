@@ -88,7 +88,7 @@ function closeMenus() {
             src="https://raw.githubusercontent.com/notedeck-dev/notedeck/main/src-tauri/icons/32x32.png"
             alt=""
           />
-          <b class="text-gradient">misstore</b>
+          <b class="text-gradient">MisStore</b>
         </a>
         <div class="nav-items">
           <a
